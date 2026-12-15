@@ -1,89 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Allya Jane Regenio — student, aspiring author, and visual creative.">
-  <meta name="theme-color" content="#f5f4ef">
-  <title>Allya Jane Regenio - About</title>
-  <link rel="icon" type="image/png" href="assets/allya-portrait.png">
+  <meta name="description" content="Stories by Allya Jane Regenio, aspiring author.">
+  <meta name="theme-color" content="#9fcdea">
+  <title>Allya Jane Regenio - Stories</title>
+  <link rel="icon" type="image/jpeg" href="assets/allya-painted.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215b">
 
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/three.min.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=20261215b"></script>
 </head>
-<body>
-    
+
+<body data-page="stories">
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky__clouds" data-clouds></div>
+    <canvas class="sky__night" data-night></canvas>
+  </div>
+
   <div class="cursor" aria-hidden="true">
     <span class="cursor__dot"></span>
     <span class="cursor__label"></span>
   </div>
+
   <header class="site-nav">
-    <a class="nav-brand" href="#top" data-cursor="VIEW">AJR<span>/</span>26</a>
+    <a class="nav-brand" href="index.html" data-cursor="Home">AJR<span>/</span>26</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-cursor="VIEW"><span>01</span> HOME</a>
-      <a href="about.html" data-cursor="VIEW"><span>02</span> ABOUT</a>
-      <a href="skills.html" data-cursor="VIEW"><span>03</span> SKILLS</a>
-      <a href="stories.html" data-cursor="READ"><span>04</span> STORIES</a>
-      <a href="archive.html" data-cursor="VIEW"><span>05</span> ARCHIVE</a>
-      <a href="film.html" data-cursor="VIEW"><span>06</span> FILM</a>
-      <a href="contact.html" data-cursor="VIEW"><span>07</span> CONTACT</a>
+      <a href="index.html" data-cursor="Go">Home</a>
+      <a href="about.html" data-cursor="Go">About</a>
+      <a href="skills.html" data-cursor="Go">Skills</a>
+      <a href="stories.html" data-cursor="Go" aria-current="page">Stories</a>
+      <a href="archive.html" data-cursor="Go">Archive</a>
+      <a href="film.html" data-cursor="Go">Film</a>
+      <a href="contact.html" data-cursor="Go">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-      >
+      <button class="theme-toggle" type="button" aria-label="Switch to night" aria-pressed="false">
         <span>☀</span>
         <i></i>
         <span>☾</span>
       </button>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
     </div>
   </header>
 
-  <section class="stories" id="stories">
-      <div class="section-rule"><span>05</span><span>WRITING / IMAGINATION</span><span>READ BETWEEN</span></div>
-      <div class="stories__grid">
-        <div class="stories__intro">
-          <p class="eyebrow">THE WRITER'S NOTEBOOK</p>
-          <h2 class="display-title">STORIES<br><em>LIVE HERE.</em></h2>
-          <p class="stories__quote">“Writing gives my imagination a place to exist.”</p>
-        </div>
-        <div class="manuscript">
-          <div class="manuscript__top mono"><span>MANUSCRIPT / 001</span><span>PAGE 01—∞</span></div>
-          <div class="manuscript__body">
-            <p class="story-line">I start with a thought.</p>
-            <p class="story-line">Then a question.</p>
-            <p class="story-line">Then someone appears — a character who did not exist a moment ago.</p>
-            <p class="story-line story-line--big">A WORLD FOLLOWS.</p>
-            <p class="story-line">Writing lets simple ideas become places, people, memories, and impossible things.</p>
-            <p class="story-line">Sometimes music becomes the doorway. Sometimes an image. Sometimes just a sentence
-              that refuses to leave.</p>
-            <p class="story-line story-line--last">The page is where I let them stay.</p>
+  <main id="top">
+
+    <section class="page-hero">
+      <p class="page-hero__kicker">The writer's notebook</p>
+      <h1 class="display-title">Stories live here.</h1>
+      <p class="stories__quote">“Writing gives my imagination a place to exist.”</p>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stories" id="stories">
+      <div class="book-scene" data-book>
+        <div class="book-sticky">
+          <div class="book" data-book-body>
+            <div class="book__page book__page--left" aria-hidden="true">
+              <div class="book__endpaper"></div>
+            </div>
+            <div class="book__page book__page--right">
+              <p class="story-line story-line--last">The page is where I let them stay.</p>
+              <span class="book__folio">3</span>
+            </div>
+            <div class="book__leaf" data-leaf>
+              <div class="book__face book__leaf-front">
+                <p class="story-line story-line--big">A world follows.</p>
+                <p class="story-line">Writing lets simple ideas become places, people, memories, and impossible things.</p>
+                <span class="book__folio">1</span>
+              </div>
+              <div class="book__face book__leaf-back">
+                <p class="story-line">Sometimes music becomes the doorway. Sometimes an image. Sometimes just a
+                  sentence that refuses to leave.</p>
+                <span class="book__folio">2</span>
+              </div>
+            </div>
+            <div class="book__cover" data-cover>
+              <div class="book__face book__cover-front">
+                <span class="book__cover-title">Manuscript<br>no. 1</span>
+                <span class="book__cover-by">Allya Jane Regenio</span>
+              </div>
+              <div class="book__face book__cover-back">
+                <p class="story-line">I start with a thought.</p>
+                <p class="story-line">Then a question.</p>
+                <p class="story-line">Then someone appears — a character who did not exist a moment ago.</p>
+              </div>
+            </div>
           </div>
-          <div class="manuscript__scribble" aria-hidden="true">✳</div>
+          <p class="book-hint">Keep scrolling to turn the pages</p>
         </div>
       </div>
     </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="hills hills--footer" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    <div class="site-footer__row">
+      <span>Allya Jane Regenio</span>
+      <span>© 2026</span>
+      <span>Made with curiosity in the Philippines</span>
+    </div>
+  </footer>
+</body>
+
+</html>

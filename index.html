@@ -5,37 +5,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Allya Jane Regenio — student, aspiring author, and visual creative.">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#9fcdea">
   <title>Allya Jane Regenio</title>
-  <link rel="icon" type="image/png" href="assets/allya-portrait.png">
+  <link rel="icon" type="image/jpeg" href="assets/allya-painted.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215b">
 
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/three.min.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=20261215b"></script>
 </head>
 
-<body>
+<body data-page="index">
+
   <div class="loader" aria-hidden="true">
-    <div class="loader__top">
-      <span>ALLYA JANE REGENIO</span>
-      <span class="mono">PORTFOLIO / 2026</span>
-    </div>
-    <div class="loader__name" data-loader-name>ALLYA</div>
+    <div class="loader__leaf"></div>
+    <div class="loader__name" data-loader-name>Allya</div>
     <div class="loader__bottom">
-      <span>LOADING CREATIVE SYSTEM</span>
+      <span>Opening the window</span>
       <span class="loader__count" data-loader-count>00</span>
     </div>
     <div class="loader__bar"><span></span></div>
+  </div>
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky__clouds" data-clouds></div>
+    <canvas class="sky__night" data-night></canvas>
   </div>
 
   <div class="cursor" aria-hidden="true">
@@ -44,34 +47,23 @@
   </div>
 
   <header class="site-nav">
-    <a class="nav-brand" href="#top" data-cursor="VIEW">AJR<span>/</span>26</a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-cursor="VIEW"><span>01</span> HOME</a>
-      <a href="about.html" data-cursor="VIEW"><span>02</span> ABOUT</a>
-      <a href="skills.html" data-cursor="VIEW"><span>03</span> SKILLS</a>
-      <a href="stories.html" data-cursor="READ"><span>04</span> STORIES</a>
-      <a href="archive.html" data-cursor="VIEW"><span>05</span> ARCHIVE</a>
-      <a href="film.html" data-cursor="VIEW"><span>06</span> FILM</a>
-      <a href="contact.html" data-cursor="VIEW"><span>07</span> CONTACT</a>
+    <a class="nav-brand" href="#top" data-cursor="Home">AJR<span>/</span>26</a>
+    <nav class="nav-links" aria-label="Main navigation" data-scroll-nav>
+      <a href="#top" data-cursor="Go" aria-current="page">Home</a>
+      <a href="about.html" data-cursor="Go">About</a>
+      <a href="skills.html" data-cursor="Go">Skills</a>
+      <a href="stories.html" data-cursor="Go">Stories</a>
+      <a href="archive.html" data-cursor="Go">Archive</a>
+      <a href="film.html" data-cursor="Go">Film</a>
+      <a href="contact.html" data-cursor="Go">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-      >
+      <button class="theme-toggle" type="button" aria-label="Switch to night" aria-pressed="false">
         <span>☀</span>
         <i></i>
         <span>☾</span>
       </button>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
@@ -79,56 +71,414 @@
   </header>
 
   <main id="top">
+
     <section class="hero" aria-labelledby="hero-title">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero__noise" aria-hidden="true"></div>
 
-      <div class="hero__meta hero__meta--left">
-        <span class="section-index">01 / ABOUT</span>
-        <span>STUDENT / WRITER / CREATIVE</span>
-        <span>PHILIPPINES</span>
-      </div>
-
-      <div class="hero__year mono">PERSONAL ARCHIVE<br>2026—∞</div>
-
-      <div class="hero__title-wrap">
+      <div class="hero__copy">
+        <p class="hero__meta">Student, writer and visual creative from the Philippines</p>
         <h1 id="hero-title" class="hero__title">
-          <span>ALLYA</span>
-          <span>JANE</span>
-          <span>REGENIO</span>
+          <span>Allya</span>
+          <span>Jane</span>
+          <span>Regenio</span>
         </h1>
+        <div class="hero__statement">
+          <p>Dream it.<br>Learn it.<br>Build it.</p>
+        </div>
       </div>
 
-      <figure class="hero-portrait" data-cursor="VIEW">
-        <div class="portrait-frame portrait-frame--back"></div>
-        <div class="portrait-frame portrait-frame--front">
-          <img src="assets/allya-portrait.png" alt="Portrait of Allya Jane Regenio"
-            onerror="this.parentElement.classList.add('image-missing')">
-          <span class="image-placeholder">PORTRAIT<br>GOES HERE</span>
+      <div class="hero__stage" aria-hidden="true" data-stage></div>
+
+      <figure class="hero-portrait" data-portrait>
+        <div class="portrait-frame">
+          <img class="portrait-photo" src="assets/allya-portrait.png" alt="Portrait of Allya Jane Regenio"
+            width="1254" height="1254">
+          <canvas class="portrait-paint" data-portrait-paint aria-hidden="true"></canvas>
+          <img class="portrait-painted" src="assets/allya-painted.jpg" alt="" aria-hidden="true" width="1100"
+            height="1100">
         </div>
-        <figcaption><span>PORTRAIT / 001</span><span>ALLYA JANE</span></figcaption>
+        <figcaption>
+          <span data-portrait-hint>Move across the photo to paint her storybook self</span>
+          <button class="portrait-toggle" type="button" aria-pressed="false" data-portrait-toggle>Show the painting</button>
+        </figcaption>
       </figure>
 
-      <div class="hero__statement">
-        <span class="mono">MANIFESTO / 001</span>
-        <p>DREAM IT.<br>LEARN IT.<br>BUILD IT.</p>
+      <a class="scroll-mark" href="#philosophy" data-cursor="Down"><span>Walk down the hill</span><i></i></a>
+      <div class="hills hills--hero" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
       </div>
-
-      <div class="scroll-mark"><span>SCROLL</span><i></i><span>↓</span></div>
     </section>
 
     <section class="philosophy" id="philosophy">
-      <div class="philosophy__label mono">03 / PERSONAL PHILOSOPHY</div>
-      <div class="philosophy__line"><span>DREAM</span><b>IT.</b></div>
-      <div class="philosophy__line philosophy__line--offset"><span>LEARN</span><b>IT.</b></div>
-      <div class="philosophy__line"><span>BUILD</span><b>IT.</b></div>
-      <div class="philosophy__foot">THE IDEA IS ONLY THE BEGINNING.</div>
+      <p class="philosophy__label">What I live by</p>
+      <div class="philosophy__line"><span>Dream</span><b>it.</b></div>
+      <div class="philosophy__line philosophy__line--offset"><span>Learn</span><b>it.</b></div>
+      <div class="philosophy__line"><span>Build</span><b>it.</b></div>
+      <p class="philosophy__foot">The idea is only the beginning.</p>
     </section>
 
-  <footer>
-    <span>ALLYA JANE REGENIO</span>
-    <span>© 2026</span>
-    <span>MADE WITH CURIOSITY / PHILIPPINES</span>
+    <div class="chapter chapter--about" id="about">
+
+    <section class="page-hero page-hero--chapter">
+      <p class="page-hero__kicker">Who I am</p>
+      <h2 class="display-title">About me</h2>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="about section-shell">
+      <div class="about-grid">
+        <div class="about-copy paper">
+          <div class="bio">
+            <p class="bio__lead">I'm Allya Jane Regenio, a student who is continuously learning and discovering what I can
+              do. I may not have everything figured out yet, but I believe that every experience helps me grow.</p>
+            <p>I enjoy learning new things and expressing myself creatively. I'm also an aspiring author who finds
+              comfort in the world of stories.</p>
+            <p>I enjoy writing because it gives me a place where my imagination can freely exist. I love creating
+              characters, building different worlds, and turning simple ideas into stories.</p>
+            <p>Music is one of the things that inspires my creativity, especially when I'm writing. Sometimes, a song
+              can give me an idea for a character, a scene, or even an entire story.</p>
+            <p>My dream is to become someone who is confident, successful, and happy with the life I built. I want to
+              develop my skills, overcome my weaknesses, and continue learning.</p>
+            <p>I know that reaching my dreams will take time and effort, but I'm willing to grow through every
+              challenge along the way.</p>
+          </div>
+        </div>
+
+        <div class="clothesline" aria-label="A small archive of how I see things" data-clothesline>
+          <svg class="clothesline__rope" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 8 Q 300 58 600 8" />
+          </svg>
+          <p class="clothesline__note">A small archive of how I see things</p>
+          <figure class="photo-card" data-card="1">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-1.jpg" alt="Creative process photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Creative process</b><span>Ideas before they become things.</span></figcaption>
+          </figure>
+          <figure class="photo-card" data-card="2">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-2.jpg" alt="Stories photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Stories</b><span>Worlds built from small thoughts.</span></figcaption>
+          </figure>
+          <figure class="photo-card" data-card="3">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-3.jpg" alt="Visuals photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Visuals</b><span>Looking closer at ordinary moments.</span></figcaption>
+          </figure>
+          <figure class="photo-card" data-card="4">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-4.jpg" alt="Moments photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Moments</b><span>Keeping what feels worth remembering.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div class="chapter chapter--skills" id="skills">
+
+    <section class="page-hero page-hero--chapter">
+      <p class="page-hero__kicker">Skills and practice</p>
+      <h2 class="display-title">What I create</h2>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="skills section-shell">
+      <div class="skills-layout">
+        <div class="skill-list paper">
+        <button class="skill-row" type="button" data-skill="WRITING A NOVEL" data-img="assets/skills-1.jpg" data-cursor="Look">
+          <span class="skill-name">Writing a novel</span>
+          <span class="skill-note">Characters, worlds and the long road from a first line to a finished book.</span>
+          <img class="skill-thumb" src="assets/skills-1.jpg" alt="" loading="lazy">
+        </button>
+        <button class="skill-row" type="button" data-skill="DRAWING" data-img="assets/skills-2.jpg" data-cursor="Look">
+          <span class="skill-name">Drawing</span>
+          <span class="skill-note">Faces, figures and fashion sketches in pencil and ink.</span>
+          <img class="skill-thumb" src="assets/skills-2.jpg" alt="" loading="lazy">
+        </button>
+        <button class="skill-row" type="button" data-skill="DESIGNING" data-img="assets/skills-3.jpg" data-cursor="Look">
+          <span class="skill-name">Designing</span>
+          <span class="skill-note">Covers, layouts and posters that set a mood.</span>
+          <img class="skill-thumb" src="assets/skills-3.jpg" alt="" loading="lazy">
+        </button>
+        <button class="skill-row" type="button" data-skill="PHOTOGRAPHY" data-img="assets/skills-4.jpg" data-cursor="Look">
+          <span class="skill-name">Photography</span>
+          <span class="skill-note">Skies, buildings and quiet places worth keeping.</span>
+          <img class="skill-thumb" src="assets/skills-4.jpg" alt="" loading="lazy">
+        </button>
+        <button class="skill-row" type="button" data-skill="EDITING" data-img="assets/skills-6.jpg" data-cursor="Look">
+          <span class="skill-name">Editing</span>
+          <span class="skill-note">Cutting and timing pictures so they tell a story.</span>
+          <img class="skill-thumb" src="assets/skills-6.jpg" alt="" loading="lazy">
+        </button>
+        </div>
+        <div class="skill-stage" aria-hidden="true">
+          <div class="skill-preview" data-skill-card>
+            <div class="skill-preview__face skill-preview__face--front">
+              <img data-skill-preview-img src="assets/skills-1.jpg" alt="">
+              <span data-skill-preview>Writing a novel</span>
+            </div>
+            <div class="skill-preview__face skill-preview__face--back">
+              <img data-skill-preview-back src="assets/skills-2.jpg" alt="">
+              <span data-skill-preview-back-label>Drawing</span>
+            </div>
+          </div>
+          <div class="skill-preview__shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div class="chapter chapter--stories" id="stories">
+
+    <section class="page-hero page-hero--chapter">
+      <p class="page-hero__kicker">The writer's notebook</p>
+      <h2 class="display-title">Stories live here.</h2>
+      <p class="stories__quote">“Writing gives my imagination a place to exist.”</p>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stories">
+      <div class="book-scene" data-book>
+        <div class="book-sticky">
+          <div class="book" data-book-body>
+            <div class="book__page book__page--left" aria-hidden="true">
+              <div class="book__endpaper"></div>
+            </div>
+            <div class="book__page book__page--right">
+              <p class="story-line story-line--last">The page is where I let them stay.</p>
+              <span class="book__folio">3</span>
+            </div>
+            <div class="book__leaf" data-leaf>
+              <div class="book__face book__leaf-front">
+                <p class="story-line story-line--big">A world follows.</p>
+                <p class="story-line">Writing lets simple ideas become places, people, memories, and impossible things.</p>
+                <span class="book__folio">1</span>
+              </div>
+              <div class="book__face book__leaf-back">
+                <p class="story-line">Sometimes music becomes the doorway. Sometimes an image. Sometimes just a
+                  sentence that refuses to leave.</p>
+                <span class="book__folio">2</span>
+              </div>
+            </div>
+            <div class="book__cover" data-cover>
+              <div class="book__face book__cover-front">
+                <span class="book__cover-title">Manuscript<br>no. 1</span>
+                <span class="book__cover-by">Allya Jane Regenio</span>
+              </div>
+              <div class="book__face book__cover-back">
+                <p class="story-line">I start with a thought.</p>
+                <p class="story-line">Then a question.</p>
+                <p class="story-line">Then someone appears — a character who did not exist a moment ago.</p>
+              </div>
+            </div>
+          </div>
+          <p class="book-hint">Keep scrolling to turn the pages</p>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div class="chapter chapter--archive" id="archive">
+
+    <section class="page-hero page-hero--chapter">
+      <p class="page-hero__kicker">Looking and collecting</p>
+      <h2 class="display-title">Visual archive</h2>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="archive section-shell">
+      <div class="archive-grid" data-archive>
+        <figure class="archive-item archive-item--a" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-1.jpg" alt="Golden hour, power lines" loading="lazy"></div>
+          <figcaption>Golden hour, power lines</figcaption>
+        </figure>
+        <figure class="archive-item archive-item--b" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-2.jpg" alt="The winged statue" loading="lazy"></div>
+          <figcaption>The winged statue</figcaption>
+        </figure>
+        <figure class="archive-item archive-item--c" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-3.jpg" alt="Pink sky at dusk" loading="lazy"></div>
+          <figcaption>Pink sky at dusk</figcaption>
+        </figure>
+        <figure class="archive-item archive-item--d" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-4.jpg" alt="The drive-thru at night" loading="lazy"></div>
+          <figcaption>The drive-thru at night</figcaption>
+        </figure>
+        <figure class="archive-item archive-item--e" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-5.jpg" alt="Shelf of small paintings" loading="lazy"></div>
+          <figcaption>Shelf of small paintings</figcaption>
+        </figure>
+        <figure class="archive-item archive-item--f" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-6.jpg" alt="The museum steps" loading="lazy"></div>
+          <figcaption>The museum steps</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="music section-shell" id="music">
+      <div class="music-grid">
+        <div class="music-copy">
+          <h2 class="display-title display-title--md">Soundtrack for imagination</h2>
+          <p>Music is one of the things that inspires my creativity, especially when I'm writing. A song can become a
+            mood, a scene, a character, or the beginning of an entire story.</p>
+          <div class="player paper">
+            <button class="play-button" type="button" aria-label="Play music"><i>▶</i><span>Play</span></button>
+            <button class="track is-active" type="button" data-track="assets/Kathangisip.mp3"><b>Kathang Isip</b><em>Moira Dela Torre</em></button>
+            <button class="track" type="button" data-track="assets/Isalang.mp3"><b>Isalang</b><em>Moira Dela Torre</em></button>
+            <button class="track" type="button" data-track="assets/Tagpuan.mp3"><b>Tagpuan</b><em>Moira Dela Torre</em></button>
+            <div class="now-playing" data-now-playing hidden></div>
+            <div class="waveform" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="turntable" aria-hidden="true" data-turntable>
+          <div class="turntable__base">
+            <div class="turntable__platter">
+              <div class="turntable__record"><span class="turntable__label"></span></div>
+            </div>
+            <div class="turntable__arm"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div class="chapter chapter--film" id="film">
+
+    <section class="film-hero page-hero page-hero--chapter">
+      <p class="page-hero__kicker">Short film, 2026</p>
+      <h2 class="display-title">The film</h2>
+      <p class="film-hero__intro">A visual story created by our team. Pull up a spot on the grass.</p>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="film-screening section-shell">
+      <div class="screen-scene" data-screen>
+        <div class="film-frame">
+          <video id="film-video" class="film-video" controls preload="metadata" poster="assets/film-poster.jpg"
+            playsinline>
+            <source src="assets/film.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+        <div class="screen-legs" aria-hidden="true"><i></i><i></i></div>
+      </div>
+
+      <dl class="film-info paper">
+        <div><dt>Title</dt><dd>Our film</dd></div>
+        <div><dt>Directed by</dt><dd>Allya Jane Regenio</dd></div>
+        <div><dt>Production</dt><dd>Creative team</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Format</dt><dd>Short film</dd></div>
+      </dl>
+    </section>
+
+    <section class="film-description section-shell">
+      <h2 class="display-title display-title--md">A story in motion</h2>
+      <div class="film-description__copy">
+        <p>This film is a collaborative visual project created through story, performance, direction, and design.</p>
+        <p>Every frame was built to communicate an idea, transform a feeling into an image, and bring the story to life
+          through moving pictures.</p>
+      </div>
+    </section>
+
+    <section class="film-credits section-shell">
+      <h2 class="film-credits__title">Credits</h2>
+      <div class="credits-list">
+        <div class="credit-row"><span>Director</span><strong>Nikka Badiola</strong></div>
+        <div class="credit-row"><span>Writer</span><strong>Badiola and Pon-an</strong></div>
+        <div class="credit-row"><span>Production</span><strong>Allya Jane Regenio</strong></div>
+        <div class="credit-row"><span>Cast</span><strong>Allya Jane Regenio</strong></div>
+        <div class="credit-row"><span>Editing</span><strong>Faith Pon-an</strong></div>
+      </div>
+    </section>
+
+    <section class="film-end section-shell">
+      <p>End of screening</p>
+      <h2>Thank you.</h2>
+      <a href="index.html" class="film-back" data-cursor="Home">Back to the cottage</a>
+    </section>
+
+    </div>
+    <div class="chapter chapter--contact" id="contact">
+
+    <section class="contact">
+      <div class="plane-orbit" aria-hidden="true" data-plane>
+        <div class="plane">
+          <i class="plane__wing plane__wing--l"></i>
+          <i class="plane__wing plane__wing--r"></i>
+          <i class="plane__keel"></i>
+        </div>
+      </div>
+      <h2 class="contact__title">
+        <span>Let's make</span>
+        <span>something</span>
+        <span>exist.</span>
+      </h2>
+      <div class="contact__bottom paper">
+        <div>
+          <p class="contact__name">Allya Jane Regenio</p>
+          <p>Student, writer and creative</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:allyaregenio9@gmail.com" data-cursor="Write">Send an email</a>
+          <a href="https://www.instagram.com/urgf_jaaaaa?stkn=MW8wdGgzOHBycTNzcA==" target="_blank" rel="noopener noreferrer" data-cursor="Visit">Instagram</a>
+          <a href="archive.html" data-cursor="Visit">See the archive</a>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="hills hills--footer" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    <div class="site-footer__row">
+      <span>Allya Jane Regenio</span>
+      <span>© 2026</span>
+      <span>Made with curiosity in the Philippines</span>
+    </div>
   </footer>
 </body>
 

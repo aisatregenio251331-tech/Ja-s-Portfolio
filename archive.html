@@ -1,130 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Allya Jane Regenio — student, aspiring author, and visual creative.">
-  <meta name="theme-color" content="#f5f4ef">
-  <title>Allya Jane Regenio - About</title>
-  <link rel="icon" type="image/png" href="assets/allya-portrait.png">
-
+  <meta name="description" content="Photographs and the music that inspires Allya Jane Regenio.">
+  <meta name="theme-color" content="#9fcdea">
+  <title>Allya Jane Regenio - Archive</title>
+  <link rel="icon" type="image/jpeg" href="assets/allya-painted.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215b">
 
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/three.min.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=20261215b"></script>
 </head>
-<body>
+
+<body data-page="archive">
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky__clouds" data-clouds></div>
+    <canvas class="sky__night" data-night></canvas>
+  </div>
+
   <div class="cursor" aria-hidden="true">
     <span class="cursor__dot"></span>
     <span class="cursor__label"></span>
   </div>
 
   <header class="site-nav">
-    <a class="nav-brand" href="#top" data-cursor="VIEW">AJR<span>/</span>26</a>
+    <a class="nav-brand" href="index.html" data-cursor="Home">AJR<span>/</span>26</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-cursor="VIEW"><span>01</span> HOME</a>
-      <a href="about.html" data-cursor="VIEW"><span>02</span> ABOUT</a>
-      <a href="skills.html" data-cursor="VIEW"><span>03</span> SKILLS</a>
-      <a href="stories.html" data-cursor="READ"><span>04</span> STORIES</a>
-      <a href="archive.html" data-cursor="VIEW"><span>05</span> ARCHIVE</a>
-      <a href="film.html" data-cursor="VIEW"><span>06</span> FILM</a>
-      <a href="contact.html" data-cursor="VIEW"><span>07</span> CONTACT</a>
+      <a href="index.html" data-cursor="Go">Home</a>
+      <a href="about.html" data-cursor="Go">About</a>
+      <a href="skills.html" data-cursor="Go">Skills</a>
+      <a href="stories.html" data-cursor="Go">Stories</a>
+      <a href="archive.html" data-cursor="Go" aria-current="page">Archive</a>
+      <a href="film.html" data-cursor="Go">Film</a>
+      <a href="contact.html" data-cursor="Go">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-      >
+      <button class="theme-toggle" type="button" aria-label="Switch to night" aria-pressed="false">
         <span>☀</span>
         <i></i>
         <span>☾</span>
       </button>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
     </div>
   </header>
 
-   <section class="archive section-shell" id="archive">
-      <div class="section-rule"><span>06</span><span>PHOTOGRAPHY / VISUAL ARCHIVE</span><span>INDEX 001—006</span></div>
-      <div class="archive-head">
-        <p class="eyebrow">LOOKING / COLLECTING</p>
-        <h2 class="display-title">VISUAL<br><em>ARCHIVE</em></h2>
+  <main id="top">
+
+    <section class="page-hero">
+      <p class="page-hero__kicker">Looking and collecting</p>
+      <h1 class="display-title">Visual archive</h1>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
       </div>
-      <div class="archive-grid">
-        <figure class="archive-item archive-item--a" data-cursor="VIEW">
-          <div class="archive-img img-a"><img src="assets/archive-1.jpg" alt="Archive photo 1" loading="lazy"
-              onerror="this.remove()"><span>IMAGE / 001</span></div>
-          <figcaption>QUIET / FRAME 01</figcaption>
+    </section>
+
+    <section class="archive section-shell" id="archive">
+      <div class="archive-grid" data-archive>
+        <figure class="archive-item archive-item--a" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-1.jpg" alt="Golden hour, power lines" loading="lazy"></div>
+          <figcaption>Golden hour, power lines</figcaption>
         </figure>
-        <figure class="archive-item archive-item--b" data-cursor="VIEW">
-          <div class="archive-img img-b"><img src="assets/archive-2.jpg" alt="Archive photo 2" loading="lazy"
-              onerror="this.remove()"><span>IMAGE / 002</span></div>
-          <figcaption>LIGHT / FRAME 02</figcaption>
+        <figure class="archive-item archive-item--b" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-2.jpg" alt="The winged statue" loading="lazy"></div>
+          <figcaption>The winged statue</figcaption>
         </figure>
-        <figure class="archive-item archive-item--c" data-cursor="VIEW">
-          <div class="archive-img img-c"><img src="assets/archive-3.jpg" alt="Archive photo 3" loading="lazy"
-              onerror="this.remove()"><span>IMAGE / 003</span></div>
-          <figcaption>DETAIL / FRAME 03</figcaption>
+        <figure class="archive-item archive-item--c" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-3.jpg" alt="Pink sky at dusk" loading="lazy"></div>
+          <figcaption>Pink sky at dusk</figcaption>
         </figure>
-        <figure class="archive-item archive-item--d" data-cursor="VIEW">
-          <div class="archive-img img-d"><img src="assets/archive-4.jpg" alt="Archive photo 4" loading="lazy"
-              onerror="this.remove()"><span>IMAGE / 004</span></div>
-          <figcaption>PLACE / FRAME 04</figcaption>
+        <figure class="archive-item archive-item--d" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-4.jpg" alt="The drive-thru at night" loading="lazy"></div>
+          <figcaption>The drive-thru at night</figcaption>
         </figure>
-        <figure class="archive-item archive-item--e" data-cursor="VIEW">
-          <div class="archive-img img-e"><img src="assets/archive-5.jpg" alt="Archive photo 5" loading="lazy"
-              onerror="this.remove()"><span>IMAGE / 005</span></div>
-          <figcaption>MOMENT / FRAME 05</figcaption>
+        <figure class="archive-item archive-item--e" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-5.jpg" alt="Shelf of small paintings" loading="lazy"></div>
+          <figcaption>Shelf of small paintings</figcaption>
         </figure>
-        <figure class="archive-item archive-item--f" data-cursor="VIEW">
-          <div class="archive-img img-f"><img src="assets/archive-6.jpg" alt="Archive photo 6" loading="lazy"
-              onerror="this.remove()"><span>IMAGE / 006</span></div>
-          <figcaption>MEMORY / FRAME 06</figcaption>
+        <figure class="archive-item archive-item--f" data-cursor="Look">
+          <div class="archive-img"><img src="assets/archive-6.jpg" alt="The museum steps" loading="lazy"></div>
+          <figcaption>The museum steps</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="music" id="music">
-      <div class="section-rule"><span>07</span><span>SOUNDTRACK FOR IMAGINATION</span><span>PLAY / PAUSE</span></div>
+    <section class="music section-shell" id="music">
       <div class="music-grid">
-        <div>
-          <p class="eyebrow">MUSIC / INSPIRATION</p>
-          <h2 class="display-title">SOUNDTRACK<br><em>FOR<br>IMAGINATION</em></h2>
-        </div>
         <div class="music-copy">
+          <h2 class="display-title display-title--md">Soundtrack for imagination</h2>
           <p>Music is one of the things that inspires my creativity, especially when I'm writing. A song can become a
             mood, a scene, a character, or the beginning of an entire story.</p>
-          <div class="player">
-            <button class="play-button" type="button" aria-label="Play music"><span>PLAY</span><i>▶</i></button>
-            <button class="track is-active" type="button" data-track="assets/Kathangisip.mp3"><span>TRACK
-                01</span><b>KATHANG ISIP</b><em>MOIRA DELA TORRE</em></button>
-            <button class="track" type="button" data-track="assets/Isalang.mp3"><span>TRACK
-                02</span><b>ISALANG</b><em>MOIRA DELA TORRE</em></button>
-            <button class="track" type="button" data-track="assets/Tagpuan.mp3"><span>TRACK
-                03</span><b>TAGPUAN</b><em>MOIRA DELA TORRE</em></button>
-            <div class="now-playing mono" data-now-playing hidden></div>
+          <div class="player paper">
+            <button class="play-button" type="button" aria-label="Play music"><i>▶</i><span>Play</span></button>
+            <button class="track is-active" type="button" data-track="assets/Kathangisip.mp3"><b>Kathang Isip</b><em>Moira Dela Torre</em></button>
+            <button class="track" type="button" data-track="assets/Isalang.mp3"><b>Isalang</b><em>Moira Dela Torre</em></button>
+            <button class="track" type="button" data-track="assets/Tagpuan.mp3"><b>Tagpuan</b><em>Moira Dela Torre</em></button>
+            <div class="now-playing" data-now-playing hidden></div>
             <div class="waveform" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="turntable" aria-hidden="true" data-turntable>
+          <div class="turntable__base">
+            <div class="turntable__platter">
+              <div class="turntable__record"><span class="turntable__label"></span></div>
+            </div>
+            <div class="turntable__arm"><i></i></div>
           </div>
         </div>
       </div>
     </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="hills hills--footer" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    <div class="site-footer__row">
+      <span>Allya Jane Regenio</span>
+      <span>© 2026</span>
+      <span>Made with curiosity in the Philippines</span>
+    </div>
+  </footer>
+</body>
+
+</html>

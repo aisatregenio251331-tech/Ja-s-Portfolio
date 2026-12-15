@@ -1,79 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Allya Jane Regenio — student, aspiring author, and visual creative.">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="About Allya Jane Regenio — student and aspiring author.">
+  <meta name="theme-color" content="#9fcdea">
   <title>Allya Jane Regenio - About</title>
-  <link rel="icon" type="image/png" href="assets/allya-portrait.png">
+  <link rel="icon" type="image/jpeg" href="assets/allya-painted.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261215b">
 
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/three.min.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=20261215b"></script>
 </head>
-<body>
-  
+
+<body data-page="about">
+
+  <div class="sky" aria-hidden="true">
+    <div class="sky__clouds" data-clouds></div>
+    <canvas class="sky__night" data-night></canvas>
+  </div>
+
   <div class="cursor" aria-hidden="true">
     <span class="cursor__dot"></span>
     <span class="cursor__label"></span>
   </div>
 
   <header class="site-nav">
-    <a class="nav-brand" href="#top" data-cursor="VIEW">AJR<span>/</span>26</a>
+    <a class="nav-brand" href="index.html" data-cursor="Home">AJR<span>/</span>26</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-cursor="VIEW"><span>01</span> HOME</a>
-      <a href="about.html" data-cursor="VIEW"><span>02</span> ABOUT</a>
-      <a href="skills.html" data-cursor="VIEW"><span>03</span> SKILLS</a>
-      <a href="stories.html" data-cursor="READ"><span>04</span> STORIES</a>
-      <a href="archive.html" data-cursor="VIEW"><span>05</span> ARCHIVE</a>
-      <a href="film.html" data-cursor="VIEW"><span>06</span> FILM</a>
-      <a href="contact.html" data-cursor="VIEW"><span>07</span> CONTACT</a>
+      <a href="index.html" data-cursor="Go">Home</a>
+      <a href="about.html" data-cursor="Go" aria-current="page">About</a>
+      <a href="skills.html" data-cursor="Go">Skills</a>
+      <a href="stories.html" data-cursor="Go">Stories</a>
+      <a href="archive.html" data-cursor="Go">Archive</a>
+      <a href="film.html" data-cursor="Go">Film</a>
+      <a href="contact.html" data-cursor="Go">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-      >
+      <button class="theme-toggle" type="button" aria-label="Switch to night" aria-pressed="false">
         <span>☀</span>
         <i></i>
         <span>☾</span>
       </button>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-      >
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span>
         <span></span>
       </button>
     </div>
   </header>
 
-    
-     <section class="about section-shell" id="about">
-      <div class="section-rule"><span>02</span><span>ABOUT / SELF-PORTRAIT</span><span>KEEP LOOKING</span></div>
+  <main id="top">
+
+    <section class="page-hero">
+      <p class="page-hero__kicker">Who I am</p>
+      <h1 class="display-title">About me</h1>
+      <div class="hills hills--page" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="about section-shell" id="about">
       <div class="about-grid">
-        <div class="about-copy">
-          <p class="eyebrow">WHO I AM</p>
-          <h2 class="display-title">ABOUT<br><em>ME</em></h2>
+        <div class="about-copy paper">
           <div class="bio">
-            <p>I'm Allya Jane Regenio, a student who is continuously learning and discovering what I can do. I may not
-              have everything figured out yet, but I believe that every experience helps me grow.</p>
+            <p class="bio__lead">I'm Allya Jane Regenio, a student who is continuously learning and discovering what I can
+              do. I may not have everything figured out yet, but I believe that every experience helps me grow.</p>
             <p>I enjoy learning new things and expressing myself creatively. I'm also an aspiring author who finds
               comfort in the world of stories.</p>
             <p>I enjoy writing because it gives me a place where my imagination can freely exist. I love creating
@@ -82,34 +88,56 @@
               can give me an idea for a character, a scene, or even an entire story.</p>
             <p>My dream is to become someone who is confident, successful, and happy with the life I built. I want to
               develop my skills, overcome my weaknesses, and continue learning.</p>
-            <p>I know that reaching my dreams will take time and effort, but I'm willing to grow through every challenge
-              along the way.</p>
+            <p>I know that reaching my dreams will take time and effort, but I'm willing to grow through every
+              challenge along the way.</p>
           </div>
         </div>
 
-        <div class="photo-stack" aria-label="Creative process gallery">
-          <div class="stack-label mono">A SMALL ARCHIVE OF<br>HOW I SEE THINGS</div>
-          <div class="photo-card photo-card--1" data-card="1">
-            <div class="photo-card__media photo-placeholder photo-placeholder--paper"><img src="assets/about-1.jpg"
-                alt="Creative process photo" loading="lazy" onerror="this.remove()"><span>IMAGE<br>01</span></div>
-            <div class="photo-card__caption"><b>01 / CREATIVE PROCESS</b><span>IDEAS BEFORE THEY BECOME THINGS.</span>
-            </div>
-          </div>
-          <div class="photo-card photo-card--2" data-card="2">
-            <div class="photo-card__media photo-placeholder photo-placeholder--ink"><img src="assets/about-2.jpg"
-                alt="Stories and worlds photo" loading="lazy" onerror="this.remove()"><span>IMAGE<br>02</span></div>
-            <div class="photo-card__caption"><b>02 / STORIES</b><span>WORLDS BUILT FROM SMALL THOUGHTS.</span></div>
-          </div>
-          <div class="photo-card photo-card--3" data-card="3">
-            <div class="photo-card__media photo-placeholder photo-placeholder--photo"><img src="assets/about-3.jpg"
-                alt="Visuals photo" loading="lazy" onerror="this.remove()"><span>IMAGE<br>03</span></div>
-            <div class="photo-card__caption"><b>03 / VISUALS</b><span>LOOKING CLOSER AT ORDINARY MOMENTS.</span></div>
-          </div>
-          <div class="photo-card photo-card--4" data-card="4">
-            <div class="photo-card__media photo-placeholder photo-placeholder--dark"><img src="assets/about-4.jpg"
-                alt="Moments photo" loading="lazy" onerror="this.remove()"><span>IMAGE<br>04</span></div>
-            <div class="photo-card__caption"><b>04 / MOMENTS</b><span>KEEPING WHAT FEELS WORTH REMEMBERING.</span></div>
-          </div>
+        <div class="clothesline" aria-label="A small archive of how I see things" data-clothesline>
+          <svg class="clothesline__rope" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 8 Q 300 58 600 8" />
+          </svg>
+          <p class="clothesline__note">A small archive of how I see things</p>
+          <figure class="photo-card" data-card="1">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-1.jpg" alt="Creative process photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Creative process</b><span>Ideas before they become things.</span></figcaption>
+          </figure>
+          <figure class="photo-card" data-card="2">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-2.jpg" alt="Stories photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Stories</b><span>Worlds built from small thoughts.</span></figcaption>
+          </figure>
+          <figure class="photo-card" data-card="3">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-3.jpg" alt="Visuals photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Visuals</b><span>Looking closer at ordinary moments.</span></figcaption>
+          </figure>
+          <figure class="photo-card" data-card="4">
+            <span class="photo-card__pin" aria-hidden="true"></span>
+            <div class="photo-card__media"><img src="assets/about-4.jpg" alt="Moments photo" loading="lazy"></div>
+            <figcaption class="photo-card__caption"><b>Moments</b><span>Keeping what feels worth remembering.</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="hills hills--footer" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path class="hills__far" d="M0 120 C 180 60 320 70 480 100 S 820 40 1000 80 S 1300 60 1440 90 V220 H0Z"/>
+          <path class="hills__mid" d="M0 150 C 220 100 380 130 560 140 S 900 90 1120 125 S 1360 120 1440 130 V220 H0Z"/>
+          <path class="hills__near" d="M0 185 C 260 150 520 175 760 170 S 1180 150 1440 175 V220 H0Z"/>
+        </svg>
+      </div>
+    <div class="site-footer__row">
+      <span>Allya Jane Regenio</span>
+      <span>© 2026</span>
+      <span>Made with curiosity in the Philippines</span>
+    </div>
+  </footer>
+</body>
+
+</html>
